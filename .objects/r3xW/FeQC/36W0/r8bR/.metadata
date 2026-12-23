@@ -1,0 +1,14 @@
+﻿{
+  "Name": "MAIN",
+  "Type": "Element",
+  "TaxonomyType": "Container",
+  "Id": "r8bRTPpVJUyXIcphoWL6Zw",
+  "Reference": "bqcKzkz_ike0f4SBCP4r-Q/r8bRTPpVJUyXIcphoWL6Zw",
+  "ParentRef": "bqcKzkz_ike0f4SBCP4r-Q/36W0aYPoj0O4XLr9CsY41A",
+  "Created": "2026-12-22T16:02:04.0082319Z",
+  "Updated": "2026-12-22T16:02:04.0082319Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

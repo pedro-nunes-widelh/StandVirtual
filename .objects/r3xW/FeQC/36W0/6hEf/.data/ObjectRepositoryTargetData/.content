@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="cUKbVGGjl0m972kre1tQYw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="standvirtual.com/carros" DesignTimeRectangle="610, 572, 107, 18" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='P' /&gt;" Guid="d6d9cd1e-2ad0-457b-b51f-e0c024fdbabb" ScopeSelectorArgument="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="b48b19315b609bb8212be68db4732ef2.jpg" xmlns="">0YeRqLMhRJ0qpcQwbvMv65Q</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

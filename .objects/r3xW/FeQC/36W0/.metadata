@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge Mercedes-Benz AMG GT - Carros - Standvir",
+  "Type": "Screen",
+  "Id": "36W0aYPoj0O4XLr9CsY41A",
+  "Reference": "bqcKzkz_ike0f4SBCP4r-Q/36W0aYPoj0O4XLr9CsY41A",
+  "ParentRef": "bqcKzkz_ike0f4SBCP4r-Q/FeQCFQIE0EixymeNi1uE8Q",
+  "Created": "2026-12-22T15:52:04.657487Z",
+  "Updated": "2026-12-22T15:52:04.657487Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

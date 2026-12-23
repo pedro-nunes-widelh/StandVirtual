@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="eT0I_YyG_UGCu5At-RYMAg" Reference="bqcKzkz_ike0f4SBCP4r-Q/36W0aYPoj0O4XLr9CsY41A" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="-8, -8, 1936, 1056" BrowserType="Edge" ContentHash="a0J2DbNZOUyGqnUasrNoBA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEfSURBVDhPpZI9DgFRFIXZij3Yh1XoVTagk1iCQqmlpxfTjShoiASJRDJEBPPke8m5uS+ZQqI4effvnPszU6t3svAPKgVaw23oz05hvikisIlV1SYCjV4epvk1fMoyYrm/R8hHjBrPMQES5+IVbs936E4O0eeV3R7vYg54EROgM8nmYB390eJinckRUxOmEi8KsB+FdFOhyIjyqiuT4POaAEciiO19pvC28ojKjwIcZ3V8WAFjQmIdTQNJeV9vAtoLEgRiIujL6FPiJwKMqQ7cQR15vU0dNUyYrKAjchh/fboA+Uzla00AkKQTK0Dy3xoQI0d3jQ9MAAICFEjdg87+uIqbAEBEvy7FHAuIqCk8JxEQdAsIALtqKlAp8Duy8AXgQuR5Z67W5QAAAABJRU5ErkJggg==" Reference="bqcKzkz_ike0f4SBCP4r-Q/36W0aYPoj0O4XLr9CsY41A" Selector="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" Url="https://www.standvirtual.com/carros/*/*" Version="V3">
+      <TargetApp.SapInfo>
+        <SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+      </TargetApp.SapInfo>
+      <imageRef attrName="InformativeScreenshot" originalValue="fdf3d3e9dddb25ee38862911131dc744.jpg" xmlns="">0maKi_gZeFkKadk6hmxjUBA</imageRef>
+    </TargetApp>
+    <NInteractionMode x:Key="InteractionMode">DebuggerApi</NInteractionMode>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

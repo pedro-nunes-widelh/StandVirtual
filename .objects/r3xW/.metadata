@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Edge Standvirtual - Comprar e vender carros usados",
+  "Type": "App",
+  "Id": "r3xWHETZR0y2rfqHvCHacA",
+  "Reference": "bqcKzkz_ike0f4SBCP4r-Q/r3xWHETZR0y2rfqHvCHacA",
+  "Created": "2026-12-22T15:25:26.7105421Z",
+  "Updated": "2026-12-22T15:25:26.7105421Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

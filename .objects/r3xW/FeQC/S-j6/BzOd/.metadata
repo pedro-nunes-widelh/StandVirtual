@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Aceitar apenas os cooki…",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "BzOd1tD-sU2A5qs_6mfd-g",
+  "Reference": "bqcKzkz_ike0f4SBCP4r-Q/BzOd1tD-sU2A5qs_6mfd-g",
+  "ParentRef": "bqcKzkz_ike0f4SBCP4r-Q/S-j6YydJFEasSm06mpUqtQ",
+  "Created": "2026-12-22T15:26:07.7721241Z",
+  "Updated": "2026-12-22T15:26:07.7721241Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

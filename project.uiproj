@@ -1,0 +1,6 @@
+{
+  "Name": "Stand Virtual",
+  "ProjectType": "Process",
+  "Description": "Desafio Stand Virtual",
+  "MainFile": "Main.xaml"
+}
