@@ -2,7 +2,7 @@
   "Settings": {
     "logF_BusinessProcessName": "Framework",
     "StandVirtualURL": "https://www.standvirtual.com/carros/",
-    "Email": "pedro.nunes@widelh.com"
+    "Email": "jose.nobre@widelh.com"
   },
   "Constants": {
     "MaxRetryNumber": 0,
