@@ -1,42 +1,80 @@
-### REFrameWork Template ###
-**Robotic Enterprise Framework**
+# Stand Virtual — Car Listings Scraper & Report Automation
 
-* Built on top of *Transactional Business Process* template
-* Uses *State Machine* layout for the phases of automation project
-* Offers high level logging, exception handling and recovery
-* Keeps external settings in the *Data/Config.json* file; the transaction queue is selected on *Get Transaction Item* and recorded as a resource
-* Pulls credentials from Orchestrator assets
-* Gets transaction data from Orchestrator queue and updates back status
-* Takes screenshots in case of system exceptions
+A UiPath RPA process built on the **Robotic Enterprise Framework (REFramework)** that searches for used and new car listings on [Standvirtual](https://www.standvirtual.com/carros/) by make and model, extracts all paginated results into an Excel report, and emails the report via Outlook Desktop.
 
+## What It Does
 
-### How It Works ###
+1. **Initializes the browser** — Loads configuration from `Data/Config.json`, terminates any leftover Microsoft Edge processes, opens Standvirtual in Microsoft Edge (maximized), and dismisses the cookie consent banner (rejecting optional cookies) if shown.
+2. **Prompts for search criteria** — Asks the user interactively for a car **Marca** (make, e.g. `Audi`) and **Modelo** (model, e.g. `A3`), then normalizes both values for URL routing (lowercase, spaces replaced with `-`). If either input is empty or cancelled, the process ends gracefully.
+3. **Navigates and validates results** — Opens `https://www.standvirtual.com/carros/<marca>/<modelo>` and verifies that:
+   - Standvirtual resolved to the requested make/model page (otherwise throws a `BusinessRuleException`).
+   - At least one listing is available (otherwise throws a `BusinessRuleException`).
+4. **Extracts and parses all listings** — Scrapes every car listing card across all result pages (automatically following pagination) and parses each listing into a structured table with the following columns:
+   - `Marca`
+   - `Modelo`
+   - `Descrição`
+   - `Nº de km`
+   - `Combustível` (`Gasolina`, `Diesel`, `Híbrido`, `Elétrico`, `GPL`)
+   - `Ano`
+   - `Preço`
+5. **Exports to Excel** — Saves the extracted table (with headers) to the `Resultados` sheet in:
+   ```text
+   Data/Excel/<marca>_<modelo>_<yyyy-MM-dd>.xlsx
+   ```
+6. **Emails the report** — Sends the generated `.xlsx` file as an attachment via **Outlook Desktop** to the recipient configured in `Data/Config.json` (`Email`), with the subject `Desafio Stand: <yyyy-MM-dd HH:mm:ss>`.
+7. **Cleans up** — Closes the Microsoft Edge session (falling back to killing `msedge` if graceful shutdown fails).
 
-1. **INITIALIZE PROCESS**
- + ./Framework/*InitAllSettings* - Load configuration data (settings and constants) from the Data/Config.json file
- + ./Framework/*InitiAllApplications* - Open and login to applications used throughout the process
+## Project Structure
 
-2. **GET TRANSACTION DATA**
- + ./Framework/*GetTransactionData* - Fetches transactions from the Orchestrator queue selected on *Get Transaction Item* or any other configured data source
+```text
+Stand Virtual/
+├── Main.xaml                            # REFramework state machine (single-transaction linear flow)
+├── project.json                         # UiPath project metadata & NuGet dependencies
+├── Data/
+│   ├── Config.json                      # Process settings (URL, recipient email) and constants
+│   └── Excel/                           # Generated Excel reports (<marca>_<modelo>_<date>.xlsx)
+├── Common/
+│   ├── Marca_Modelo_Input.xaml          # Input dialogs and URL normalization for Marca & Modelo
+│   ├── Write_Excel_DataTable.xaml       # Writes extracted results to Data/Excel/*.xlsx
+│   └── Send_Email.xaml                  # Sends the Excel report via Outlook Desktop
+├── Website/
+│   ├── Website_Open.xaml                # Opens Standvirtual in Edge and handles cookie prompt
+│   ├── Website_NavigateTo.xaml          # Navigates to make/model URL and validates listing count
+│   ├── Website_Extract_DataTable.xaml   # Paginated scraping and regex parsing of car listings
+│   └── Website_Close.xaml               # Closes the Edge browser window
+├── Framework/                           # REFramework workflows (Init, GetTransactionData, Process, etc.)
+├── Tests/                               # UiPath test cases and test data
+└── Exceptions_Screenshots/              # Screenshots captured automatically on system exceptions
+```
 
-3. **PROCESS TRANSACTION**
- + *Process* - Process trasaction and invoke other workflows related to the process being automated 
- + ./Framework/*SetTransactionStatus* - Updates the status of the processed transaction (Orchestrator transactions by default): Success, Business Rule Exception or System Exception
+## Configuration
 
-4. **END PROCESS**
- + ./Framework/*CloseAllApplications* - Logs out and closes applications used throughout the process
+Edit `Data/Config.json` before running:
 
+| Section | Key | Description |
+|---|---|---|
+| `Settings` | `StandVirtualURL` | Base URL for Standvirtual car searches (default: `https://www.standvirtual.com/carros/`). |
+| `Settings` | `Email` | Destination email address that receives the generated Excel report. |
+| `Settings` | `logF_BusinessProcessName` | Business process name attached to UiPath log fields. |
+| `Constants` | `MaxRetryNumber` | Number of in-process retries on system exceptions (default: `0`). |
+| `Constants` | `ExScreenshotsFolderPath` | Folder where system exception screenshots are saved (`Exceptions_Screenshots`). |
 
-### For New Project ###
+## Prerequisites
 
-1. Check the Data/Config.json file and add/customize any required settings and constants
-2. Implement InitAllApplications.xaml and CloseAllApplications.xaml workflows, reading any values they need from the Config dictionary
-3. Implement GetTransactionData.xaml and SetTransactionStatus.xaml according to the transaction type being used (Orchestrator queues by default)
-4. Implement Process.xaml workflow and invoke other workflows related to the process being automated
+- **OS / Runtime**: Windows with UiPath Studio / Robot supporting `.NET 10.0` (built with Studio `27.0.208.0`).
+- **Browser**: Microsoft Edge with the UiPath Browser Extension installed and enabled.
+- **Email Client**: Microsoft Outlook Desktop installed and signed in with an active mail profile.
+- **Execution Mode**: Foreground / attended (`requiresUserInteraction: true`), as the process prompts the user for `Marca` and `Modelo`.
 
+## Exception Handling
 
-### For Coding Agents ###
+- **Business Rule Exceptions** (not retried):
+  - Requested make/model is not found on Standvirtual (URL mismatch/redirect).
+  - Zero listings are available for the requested car.
+  - No rows are returned by table extraction.
+- **System Exceptions**:
+  - A screenshot is captured in `Exceptions_Screenshots/`, Microsoft Edge is closed/killed, and the transaction is retried if `MaxRetryNumber > 0`.
 
-The guide for coding agents (Claude Code, Codex, Cursor and others) is `Framework/AGENTS.md`, with an
-identical `Framework/CLAUDE.md`. It is kept there because Studio replaces the project-root
-`AGENTS.md` and `CLAUDE.md` with its own generic files when it creates a project.
+## For Coding Agents
+
+The REFramework guide for coding agents is located at `Framework/AGENTS.md` (with an identical `Framework/CLAUDE.md`), kept inside `Framework/` because UiPath Studio replaces root-level `AGENTS.md`/`CLAUDE.md` files when creating a project.
