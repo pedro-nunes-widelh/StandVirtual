@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Ver 52 Anúncios",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "hy0meQWGDkiCIjP7YqOqNg",
+  "Reference": "bqcKzkz_ike0f4SBCP4r-Q/hy0meQWGDkiCIjP7YqOqNg",
+  "ParentRef": "bqcKzkz_ike0f4SBCP4r-Q/S-j6YydJFEasSm06mpUqtQ",
+  "Created": "2026-12-23T14:26:12.9600982Z",
+  "Updated": "2026-12-23T14:26:12.9600982Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

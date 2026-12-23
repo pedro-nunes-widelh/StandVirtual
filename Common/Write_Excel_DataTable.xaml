@@ -4,6 +4,7 @@
     <x:Property Name="in_Modelo" Type="InArgument(x:String)" />
     <x:Property Name="in_Marca" Type="InArgument(x:String)" />
     <x:Property Name="in_dt_Results" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -104,10 +105,11 @@
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Write_Excel_DataTable" sap:VirtualizedContainerService.HintSize="1144,901" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Builds a timestamped .xlsx file path using settings from Config.xlsx, ensures the output directory exists, and writes the extracted car listings DataTable with column headers." DisplayName="Write_Excel_DataTable" sap:VirtualizedContainerService.HintSize="1144,901" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <Sequence DisplayName="Write The DataTable to Excel" sap:VirtualizedContainerService.HintSize="650,878" sap2010:WorkflowViewState.IdRef="Sequence_2">
@@ -116,18 +118,18 @@
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Creating Excel File&quot;]" />
-      <Assign sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <ui:LogMessage DisplayName="Log Start Creating Excel File" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Creating Excel File&quot;]" />
+      <Assign DisplayName="Build Excel File Path with Timestamp" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_1">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[out_FilePath]</OutArgument>
         </Assign.To>
         <Assign.Value>
-          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine("Data\Excel", in_Marca + "_" + in_Modelo + "_" + DateTime.Now.ToString("yyyy-MM-dd") + ".xlsx")]</InArgument>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("ExcelOutputFolder").ToString, in_Marca + "_" + in_Modelo + "_" + DateTime.Now.ToString(in_Config("ExcelFileDateFormat").ToString) + ".xlsx")]</InArgument>
         </Assign.Value>
       </Assign>
       <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure Output Folder Exists" Path="[System.IO.Path.GetDirectoryName(out_FilePath)]" />
-      <ui:WriteRange AddHeaders="True" DataTable="[in_dt_Results]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="616,279" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Resultados" StartingCell="A1" WorkbookPath="[out_FilePath]" />
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Creating Excel File: &quot; + out_FilePath + &quot; (&quot; + If(in_dt_Results IsNot Nothing, in_dt_Results.Rows.Count, 0).ToString + &quot; row(s))&quot;]" />
+      <ui:WriteRange AddHeaders="True" DataTable="[in_dt_Results]" DisplayName="Write Results Table to Excel" sap:VirtualizedContainerService.HintSize="616,279" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[in_Config(&quot;ExcelSheetName&quot;).ToString]" StartingCell="A1" WorkbookPath="[out_FilePath]" />
+      <ui:LogMessage DisplayName="Log End Creating Excel File" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Creating Excel File: &quot; + out_FilePath + &quot; (&quot; + If(in_dt_Results IsNot Nothing, in_dt_Results.Rows.Count, 0).ToString + &quot; row(s))&quot;]" />
     </Sequence>
   </Sequence>
 </Activity>

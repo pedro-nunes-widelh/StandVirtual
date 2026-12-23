@@ -3,6 +3,7 @@
     <x:Property Name="out_dt_Results" Type="OutArgument(sd:DataTable)" />
     <x:Property Name="in_Modelo" Type="InArgument(x:String)" />
     <x:Property Name="in_Marca" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -122,26 +123,27 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Website_Extract_DataTable" sap:VirtualizedContainerService.HintSize="1144,1901" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Extracts all paginated car listings from Standvirtual's &lt;main&gt; container, parses description, km, fuel, year, and price with inline Regex into out_dt_Results, and throws BusinessRuleException if no rows are extracted." DisplayName="Website_Extract_DataTable" sap:VirtualizedContainerService.HintSize="1144,2361" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Extract Data from the Website with filter inputs" sap:VirtualizedContainerService.HintSize="650,1878" sap2010:WorkflowViewState.IdRef="Sequence_3">
+    <Sequence DisplayName="Extract Data from the Website with filter inputs" sap:VirtualizedContainerService.HintSize="650,2338" sap2010:WorkflowViewState.IdRef="Sequence_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Extraction DataTable from Website for &quot; + in_Marca + &quot; &quot; + in_Modelo]" />
-      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Edge Mercedes-Benz AMG GT - Carros - Standvir" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="616,1454" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="20cd7ead-ce4a-4549-83b1-ce4213296cb4" Version="V2">
+      <ui:LogMessage DisplayName="Log Start Extracting Car Listings" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Extraction DataTable from Website for &quot; + in_Marca + &quot; &quot; + in_Modelo]" />
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Attach Edge Standvirtual Results" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="616,1914" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="20cd7ead-ce4a-4549-83b1-ce4213296cb4" Version="V2">
         <uix:NApplicationCard.Body>
           <ActivityAction x:TypeArguments="x:Object">
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="548,1250" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="548,1710" sap2010:WorkflowViewState.IdRef="Sequence_2">
               <Sequence.Variables>
                 <Variable x:TypeArguments="sd:DataTable" Name="dt_RawDataTable" />
               </Sequence.Variables>
@@ -150,8 +152,8 @@
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:BuildDataTable DataTable="[out_dt_Results]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="514,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Marca&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Modelo&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Descrição&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;N_x00BA__x0020_de_x0020_km&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Combustível&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Ano&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Preço&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-              <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" DisplayName="Extract Table Data 'MAIN'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Carros'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='article' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dt_RawDataTable]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="514,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="20cd7ead-ce4a-4549-83b1-ce4213296cb4" Version="V5">
+              <ui:BuildDataTable DataTable="[out_dt_Results]" DisplayName="Build Results Data Table Schema" sap:VirtualizedContainerService.HintSize="514,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Marca&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Modelo&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Descrição&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;N_x00BA__x0020_de_x0020_km&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Combustível&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Ano&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Preço&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+              <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Carros'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='article' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dt_RawDataTable]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="514,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="20cd7ead-ce4a-4549-83b1-ce4213296cb4" Version="V5">
                 <uix:NExtractDataGeneric.NextLink>
                   <uix:TargetAnchorable BrowserURL="standvirtual.com/carros/bmw" DesignTimeRectangle="1239, 612, 32, 32" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-label='Go to next Page' tag='BUTTON' type='button' /&gt;" Guid="5ce12635-8121-49d3-86c9-cd3a12b9fe17" ScopeSelectorArgument="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
                     <uix:TargetAnchorable.PointOffset>
@@ -163,106 +165,112 @@
                   <uix:TargetAnchorable BrowserURL="https://www.standvirtual.com/carros/bmw" ContentHash="t2LTasUtUEq4anrgHKsnYg" DesignTimeRectangle="610, -130, 1018, 11846" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='MAIN' /&gt;" Guid="985a5f9e-06ae-4112-bb4a-39cfd7dad8aa" InformativeScreenshot="2122d045d546305c51a870faf6033b0a.jpg" Reference="bqcKzkz_ike0f4SBCP4r-Q/r8bRTPpVJUyXIcphoWL6Zw" ScopeSelectorArgument="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                 </uix:NExtractDataGeneric.Target>
               </uix:NExtractDataGeneric>
-              <If Condition="[dt_RawDataTable Is Nothing OrElse dt_RawDataTable.Rows.Count = 0]" DisplayName="If No Results Extracted">
+              <If Condition="[dt_RawDataTable Is Nothing OrElse dt_RawDataTable.Rows.Count = 0]" DisplayName="If No Results Extracted" sap:VirtualizedContainerService.HintSize="514,460" sap2010:WorkflowViewState.IdRef="If_1">
                 <If.Then>
-                  <Sequence DisplayName="Then">
-                    <Throw DisplayName="Throw No Results Extracted" Exception="[New BusinessRuleException(&quot;No results extracted for &quot; + in_Marca + &quot; &quot; + in_Modelo)]" />
+                  <Sequence DisplayName="Notify User and Throw No Results BRE" sap:VirtualizedContainerService.HintSize="450,297" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Inform User No Listings Extracted" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[in_Config(&quot;Msg_NoExtracted_User&quot;).ToString + in_Marca + &quot; &quot; + in_Modelo + Environment.NewLine + in_Config(&quot;Msg_TryNewSearch&quot;).ToString]" />
+                    <Throw DisplayName="Throw No Results Extracted BRE" Exception="[New BusinessRuleException(in_Config(&quot;Msg_NoExtracted_BRE&quot;).ToString + in_Marca + &quot; &quot; + in_Modelo)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
                   </Sequence>
                 </If.Then>
               </If>
-              <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_RawDataTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="514,955" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+              <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_RawDataTable]" DisplayName="Parse Each Extracted Car Listing" sap:VirtualizedContainerService.HintSize="514,955" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
                 <ui:ForEachRow.Body>
                   <ActivityAction x:TypeArguments="sd:DataRow">
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,782" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <Sequence DisplayName="Extract Car Listing Fields" sap:VirtualizedContainerService.HintSize="512,782" sap2010:WorkflowViewState.IdRef="Sequence_4">
                       <Sequence.Variables>
-                        <Variable x:TypeArguments="x:String" Name="infoCarro" />
-                        <Variable x:TypeArguments="s:String[]" Name="infoArray" />
-                        <Variable x:TypeArguments="x:String" Name="Descricao" />
-                        <Variable x:TypeArguments="x:String" Name="Km" />
-                        <Variable x:TypeArguments="x:String" Name="Fuel" />
-                        <Variable x:TypeArguments="x:Int32" Name="YearIdx" />
-                        <Variable x:TypeArguments="x:String" Name="Year" />
-                        <Variable x:TypeArguments="x:String" Name="Price" />
+                        <Variable x:TypeArguments="x:String" Name="s_InfoCarro" />
+                        <Variable x:TypeArguments="s:String[]" Name="ar_InfoArray" />
+                        <Variable x:TypeArguments="x:String" Name="s_Descricao" />
+                        <Variable x:TypeArguments="x:String" Name="s_Km" />
+                        <Variable x:TypeArguments="x:String" Name="s_Fuel" />
+                        <Variable x:TypeArguments="x:Int32" Name="n_YearIdx" />
+                        <Variable x:TypeArguments="x:String" Name="s_Year" />
+                        <Variable x:TypeArguments="x:String" Name="s_Price" />
                       </Sequence.Variables>
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <Assign sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                      <Assign DisplayName="Read Raw Car Listing Text" sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="Assign_1">
                         <Assign.To>
-                          <OutArgument x:TypeArguments="x:String">[infoCarro]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String">[s_InfoCarro]</OutArgument>
                         </Assign.To>
                         <Assign.Value>
                           <InArgument x:TypeArguments="x:String">[CurrentRow("Carros").ToString]</InArgument>
                         </Assign.Value>
                       </Assign>
-                      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478,335" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                      <ui:MultipleAssign DisplayName="Parse Listing Details with Regex" sap:VirtualizedContainerService.HintSize="478,335" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
                         <ui:MultipleAssign.AssignOperations>
                           <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="s:String[]">[infoArray]</OutArgument>
+                                <OutArgument x:TypeArguments="s:String[]">[ar_InfoArray]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="s:String[]">[infoCarro.Split({vbCr, vbLf}, StringSplitOptions.RemoveEmptyEntries).Select(Function(l) l.Trim()).Where(Function(l) l &lt;&gt; "").ToArray()]</InArgument>
+                                <InArgument x:TypeArguments="s:String[]">[s_InfoCarro.Split({vbCr, vbLf}, StringSplitOptions.RemoveEmptyEntries).Select(Function(l) l.Trim()).Where(Function(l) l &lt;&gt; "").ToArray()]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="x:String">[Descricao]</OutArgument>
+                                <OutArgument x:TypeArguments="x:String">[s_Descricao]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="x:String">[If(infoArray.FirstOrDefault(Function(l) Not System.Text.RegularExpressions.Regex.IsMatch(l, "^\d+\s*/\s*\d+$")), "")]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[If(ar_InfoArray.FirstOrDefault(Function(l) Not System.Text.RegularExpressions.Regex.IsMatch(l, "^\d+\s*/\s*\d+$")), "")]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="x:String">[Km]</OutArgument>
+                                <OutArgument x:TypeArguments="x:String">[s_Km]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(infoCarro, "\d[\d \u00A0.]*(?=\s*km\b)").Value.Trim()]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(s_InfoCarro, "\d[\d \u00A0.]*(?=\s*km\b)").Value.Trim()]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="x:String">[Fuel]</OutArgument>
+                                <OutArgument x:TypeArguments="x:String">[s_Fuel]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="x:String">[If(infoArray.FirstOrDefault(Function(l) System.Text.RegularExpressions.Regex.IsMatch(l, "^(Gasolina|Diesel|Híbrido|Elétrico|GPL)")), "")]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[If(ar_InfoArray.FirstOrDefault(Function(l) System.Text.RegularExpressions.Regex.IsMatch(l, "^(Gasolina|Diesel|Híbrido|Elétrico|GPL)")), "")]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="x:Int32">[YearIdx]</OutArgument>
+                                <OutArgument x:TypeArguments="x:Int32">[n_YearIdx]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="x:Int32">[Array.FindIndex(infoArray, Function(l) System.Text.RegularExpressions.Regex.IsMatch(l, "^(19|20)\d{2}$"))]</InArgument>
+                                <InArgument x:TypeArguments="x:Int32">[Array.FindIndex(ar_InfoArray, Function(l) System.Text.RegularExpressions.Regex.IsMatch(l, "^(19|20)\d{2}$"))]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="x:String">[Year]</OutArgument>
+                                <OutArgument x:TypeArguments="x:String">[s_Year]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="x:String">[If(yearIdx &gt;= 0, infoArray(yearIdx), "")]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[If(n_YearIdx &gt;= 0, ar_InfoArray(n_YearIdx), "")]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
                               <ui:AssignOperation.To>
-                                <OutArgument x:TypeArguments="x:String">[Price]</OutArgument>
+                                <OutArgument x:TypeArguments="x:String">[s_Price]</OutArgument>
                               </ui:AssignOperation.To>
                               <ui:AssignOperation.Value>
-                                <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(infoCarro, "\d[\d \u00A0.]*(?=\s*€)").Value.Trim()]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(s_InfoCarro, "\d[\d \u00A0.]*(?=\s*€)").Value.Trim()]</InArgument>
                               </ui:AssignOperation.Value>
                             </ui:AssignOperation>
                           </scg:List>
                         </ui:MultipleAssign.AssignOperations>
                       </ui:MultipleAssign>
-                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_Marca, in_Modelo, Descricao, Km, Fuel, Year, Price}]" DataTable="[out_dt_Results]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="478,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_Marca, in_Modelo, s_Descricao, s_Km, s_Fuel, s_Year, s_Price}]" DataTable="[out_dt_Results]" DisplayName="Add Car Listing Row to Results" sap:VirtualizedContainerService.HintSize="478,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                     </Sequence>
                   </ActivityAction>
                 </ui:ForEachRow.Body>
@@ -285,7 +293,7 @@
           </uix:TargetApp>
         </uix:NApplicationCard.TargetApp>
       </uix:NApplicationCard>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Extraction DataTable from Website. Extracted &quot; + If(out_dt_Results IsNot Nothing, out_dt_Results.Rows.Count, 0).ToString + &quot; row(s).&quot;]" />
+      <ui:LogMessage DisplayName="Log End Extracting Car Listings" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Extraction DataTable from Website. Extracted &quot; + If(out_dt_Results IsNot Nothing, out_dt_Results.Rows.Count, 0).ToString + &quot; row(s).&quot;]" />
     </Sequence>
   </Sequence>
 </Activity>

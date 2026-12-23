@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="BPfMulnspkmQKQLeHPGJwQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="standvirtual.com" DesignTimeRectangle="1214, 498, 230, 46" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='A' type='button' /&gt;" Guid="a8af50ab-d9a8-4a03-9988-0b867b22a17d" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Standvirtual - Comprar e vender carros usados' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="2336e889394bc7c768705e963ebb380c.jpg" xmlns="">0T5g11bR8ikSGYNMKBGM0Sg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

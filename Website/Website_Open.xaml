@@ -1,4 +1,11 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Website_Open" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Website_Open_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Website_Open" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Website_Open_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -94,40 +101,41 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Website_Open" sap:VirtualizedContainerService.HintSize="966.8000000000001,1315.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Opens Microsoft Edge to the Standvirtual homepage (StandVirtualHomeURL from Config.xlsx), maximizes the window, and dismisses the OneTrust cookie banner if present." DisplayName="Website_Open" sap:VirtualizedContainerService.HintSize="1144,1317" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Open Website" sap:VirtualizedContainerService.HintSize="720,1292" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Open Website" sap:VirtualizedContainerService.HintSize="722,1294" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="686.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Opening Website&quot;]" />
-      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Edge Standvirtual - Comprar e vender carros u" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="686.4,868.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="98fd4fa7-d158-4f5f-86cc-2bb705aaa81e" Version="V2" WindowResize="Maximize">
+      <ui:LogMessage DisplayName="Log Start Opening Website" sap:VirtualizedContainerService.HintSize="688,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Opening Website&quot;]" />
+      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Edge Standvirtual - Comprar e vender carros u" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,870" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="98fd4fa7-d158-4f5f-86cc-2bb705aaa81e" Version="V2" WindowResize="Maximize">
         <uix:NApplicationCard.Body>
           <ActivityAction x:TypeArguments="x:Object">
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="684.8,665.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="686,666" sap2010:WorkflowViewState.IdRef="Sequence_3">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <uix:NCheckState DisplayName="Caso Cookies apareçam" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="651.2,605.6" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="98fd4fa7-d158-4f5f-86cc-2bb705aaa81e" Version="V5">
+              <uix:NCheckState DisplayName="Caso Cookies apareçam" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,606" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="98fd4fa7-d158-4f5f-86cc-2bb705aaa81e" Version="V5">
                 <uix:NCheckState.IfExists>
-                  <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,244.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="650,245" sap2010:WorkflowViewState.IdRef="Sequence_4">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Aceitar apenas os cookies necessários" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,184.8" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="98fd4fa7-d158-4f5f-86cc-2bb705aaa81e" Version="V5">
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Aceitar apenas os cookies necessários" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="98fd4fa7-d158-4f5f-86cc-2bb705aaa81e" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable BrowserURL="standvirtual.com" ContentHash="7rRu09WIbkGe1PbBuv8wWg" DesignTimeRectangle="1580, 913, 240, 57" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='onetrust-reject-all-handler' tag='BUTTON' /&gt;" Guid="c20b7867-47cc-4f8b-94b0-0859129d05fb" InformativeScreenshot="ad3530901d77702614289c7df32f38e1.jpg" Reference="bqcKzkz_ike0f4SBCP4r-Q/BzOd1tD-sU2A5qs_6mfd-g" ScopeSelectorArgument="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
                       </uix:NClick.Target>
@@ -159,14 +167,14 @@
           </ActivityFunc>
         </uix:NApplicationCard.OCREngine>
         <uix:NApplicationCard.TargetApp>
-          <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Edge" ContentHash="UE_TwftwNkCpHNSlPnykAg" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEfSURBVDhPpZI9DgFRFIXZij3Yh1XoVTagk1iCQqmlpxfTjShoiASJRDJEBPPke8m5uS+ZQqI4effvnPszU6t3svAPKgVaw23oz05hvikisIlV1SYCjV4epvk1fMoyYrm/R8hHjBrPMQES5+IVbs936E4O0eeV3R7vYg54EROgM8nmYB390eJinckRUxOmEi8KsB+FdFOhyIjyqiuT4POaAEciiO19pvC28ojKjwIcZ3V8WAFjQmIdTQNJeV9vAtoLEgRiIujL6FPiJwKMqQ7cQR15vU0dNUyYrKAjchh/fboA+Uzla00AkKQTK0Dy3xoQI0d3jQ9MAAICFEjdg87+uIqbAEBEvy7FHAuIqCk8JxEQdAsIALtqKlAp8Duy8AXgQuR5Z67W5QAAAABJRU5ErkJggg==" InformativeScreenshot="582e9f61ebca203931de062e4c9f944f.jpg" Reference="bqcKzkz_ike0f4SBCP4r-Q/S-j6YydJFEasSm06mpUqtQ" Selector="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" Url="https://www.standvirtual.com/" Version="V3">
+          <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Edge" ContentHash="ltjFQvhr0kGYx8s5Abp0-w" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEfSURBVDhPpZI9DgFRFIXZij3Yh1XoVTagk1iCQqmlpxfTjShoiASJRDJEBPPke8m5uS+ZQqI4effvnPszU6t3svAPKgVaw23oz05hvikisIlV1SYCjV4epvk1fMoyYrm/R8hHjBrPMQES5+IVbs936E4O0eeV3R7vYg54EROgM8nmYB390eJinckRUxOmEi8KsB+FdFOhyIjyqiuT4POaAEciiO19pvC28ojKjwIcZ3V8WAFjQmIdTQNJeV9vAtoLEgRiIujL6FPiJwKMqQ7cQR15vU0dNUyYrKAjchh/fboA+Uzla00AkKQTK0Dy3xoQI0d3jQ9MAAICFEjdg87+uIqbAEBEvy7FHAuIqCk8JxEQdAsIALtqKlAp8Duy8AXgQuR5Z67W5QAAAABJRU5ErkJggg==" InformativeScreenshot="a2cfef812ad2df3fcf5454f823cfb0cd.jpg" Reference="bqcKzkz_ike0f4SBCP4r-Q/S-j6YydJFEasSm06mpUqtQ" Selector="&lt;html app='msedge.exe' title='Standvirtual - Comprar e vender carros usados' /&gt;" Url="https://www.standvirtual.com/" Version="V3">
             <uix:TargetApp.SapInfo>
               <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
             </uix:TargetApp.SapInfo>
           </uix:TargetApp>
         </uix:NApplicationCard.TargetApp>
       </uix:NApplicationCard>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="686.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Opening Website&quot;]" />
+      <ui:LogMessage DisplayName="Log End Opening Website" sap:VirtualizedContainerService.HintSize="688,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Opening Website&quot;]" />
     </Sequence>
   </Sequence>
 </Activity>

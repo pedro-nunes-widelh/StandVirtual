@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="dnxrb1dmBEeQZo4f4zI_fQ" Reference="bqcKzkz_ike0f4SBCP4r-Q/xQp1vid3IkSIs7J74jYGaQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="standvirtual.com" DesignTimeRectangle="488, 531, 195, 52" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl aria-role='option' aaname='{0}' tag='DIV' /&gt;&quot;, s_OptionRaw)]" Guid="461b1a98-e366-45df-bbb2-0a49e02d1779" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Standvirtual - Comprar e vender carros usados' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="0c232abeefb1e06a7c525a475849b7ee.jpg" xmlns="">0fLBftxCe1EC9SrHUJ4Qm6Q</imageRef>
+    </TargetAnchorable>
+    <scg:List x:TypeArguments="ObjectRepositoryVariableData" x:Key="Variables" Capacity="1">
+      <ObjectRepositoryVariableData Name="s_OptionRaw" />
+    </scg:List>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>
