@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="nI0iX4PW-UOIKlFKtSsOFQ" Reference="bqcKzkz_ike0f4SBCP4r-Q/oXcwjR1y3EOzoNez88Zr3Q" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="-9, -9, 1938, 1158" BrowserType="Edge" ContentHash="oQ1TlHnEQEeFmFEb2z81PA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAEZSURBVDhPpZOxDgFBEIbPq3gH7+Ep9CovoJN4BIVSS08vdCcKGiJBIpEcEcGtfJv8m9lzClFMdmZn5p9//r1LKs25+8eS4gVW761dZ3xwk1XmDZ+7Yt0HQLWdulF6dq889zbbXr0pBoyaUgASx+zhLvenaw13PuaU3xhsfA6zIAGAySRr3aWP+9NTmEzODoFVBMB+FDJNhWoGlFNTYULMGQAQiUuhKoaF9ZUHVLEHQJzF/hYKoEkT64gNTcrb+gCgvWiS4mrQy+gpiSMAaGoCOtjdrU+dGEYrSESEseozBVMMK1sbALSGnpGm4gfDHTmmW72iDwkACoRujclW3A8AgejTpRixMDWKhe0p/ZmkhTTAL2P1FeAXewPgQuR5WlNiVAAAAABJRU5ErkJggg==" Reference="bqcKzkz_ike0f4SBCP4r-Q/oXcwjR1y3EOzoNez88Zr3Q" Selector="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" Url="https://www.standvirtual.com/*" Version="V3">
+      <TargetApp.SapInfo>
+        <SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+      </TargetApp.SapInfo>
+      <imageRef attrName="InformativeScreenshot" originalValue="7b05253e94e6050a4e96831bb8964dd5.jpg" xmlns="">0dteyQ9BoNE6vY-UBg6eSNg</imageRef>
+    </TargetApp>
+    <NInteractionMode x:Key="InteractionMode">HardwareEvents</NInteractionMode>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

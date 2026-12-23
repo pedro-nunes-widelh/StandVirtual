@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-16"?>
-<ObjectRepositoryScreenData ContentHash="ltjFQvhr0kGYx8s5Abp0-w" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ObjectRepositoryScreenData ContentHash="BnKgVQz0KEe0NySRcr0qbA" Reference="bqcKzkz_ike0f4SBCP4r-Q/S-j6YydJFEasSm06mpUqtQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ObjectRepositoryScreenData.Data>
-    <TargetApp x:Key="TargetApp" Area="-8, -8, 1936, 1056" BrowserType="Edge" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEfSURBVDhPpZI9DgFRFIXZij3Yh1XoVTagk1iCQqmlpxfTjShoiASJRDJEBPPke8m5uS+ZQqI4effvnPszU6t3svAPKgVaw23oz05hvikisIlV1SYCjV4epvk1fMoyYrm/R8hHjBrPMQES5+IVbs936E4O0eeV3R7vYg54EROgM8nmYB390eJinckRUxOmEi8KsB+FdFOhyIjyqiuT4POaAEciiO19pvC28ojKjwIcZ3V8WAFjQmIdTQNJeV9vAtoLEgRiIujL6FPiJwKMqQ7cQR15vU0dNUyYrKAjchh/fboA+Uzla00AkKQTK0Dy3xoQI0d3jQ9MAAICFEjdg87+uIqbAEBEvy7FHAuIqCk8JxEQdAsIALtqKlAp8Duy8AXgQuR5Z67W5QAAAABJRU5ErkJggg==" Selector="&lt;html app='msedge.exe' title='Standvirtual - Comprar e vender carros usados' /&gt;" Url="https://www.standvirtual.com/" Version="V3">
+    <TargetApp x:Key="TargetApp" Area="-8, -8, 1936, 1056" BrowserType="Edge" ContentHash="RkAMPkU5pkeiLQWXBNpW8w" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEfSURBVDhPpZI9DgFRFIXZij3Yh1XoVTagk1iCQqmlpxfTjShoiASJRDJEBPPke8m5uS+ZQqI4effvnPszU6t3svAPKgVaw23oz05hvikisIlV1SYCjV4epvk1fMoyYrm/R8hHjBrPMQES5+IVbs936E4O0eeV3R7vYg54EROgM8nmYB390eJinckRUxOmEi8KsB+FdFOhyIjyqiuT4POaAEciiO19pvC28ojKjwIcZ3V8WAFjQmIdTQNJeV9vAtoLEgRiIujL6FPiJwKMqQ7cQR15vU0dNUyYrKAjchh/fboA+Uzla00AkKQTK0Dy3xoQI0d3jQ9MAAICFEjdg87+uIqbAEBEvy7FHAuIqCk8JxEQdAsIALtqKlAp8Duy8AXgQuR5Z67W5QAAAABJRU5ErkJggg==" Reference="bqcKzkz_ike0f4SBCP4r-Q/S-j6YydJFEasSm06mpUqtQ" Selector="&lt;html app='msedge.exe' title='Standvirtual - Comprar e vender carros usados' /&gt;" Url="https://www.standvirtual.com/" Version="V3">
       <TargetApp.SapInfo>
         <SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
       </TargetApp.SapInfo>
-      <imageRef attrName="InformativeScreenshot" originalValue="a2cfef812ad2df3fcf5454f823cfb0cd.jpg" xmlns="">078l6yzsjjkmlBzKTWsNYDg</imageRef>
+      <imageRef attrName="InformativeScreenshot" originalValue="a2cfef812ad2df3fcf5454f823cfb0cd.jpg" xmlns="">07RKYI9X5PUW_FBhYtazKtw</imageRef>
     </TargetApp>
     <NInteractionMode x:Key="InteractionMode">DebuggerApi</NInteractionMode>
   </ObjectRepositoryScreenData.Data>

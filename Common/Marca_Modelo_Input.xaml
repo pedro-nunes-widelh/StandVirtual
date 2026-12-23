@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Marca_Modelo_Input" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Marca_Modelo_Input" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_Modelo" Type="OutArgument(x:String)" />
     <x:Property Name="out_Marca" Type="OutArgument(x:String)" />
@@ -90,14 +90,14 @@
       <AssemblyReference>System.Linq.Async</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Prompts the user via Input Dialogs for the car brand (Marca) and model (Modelo), normalizes them into lowercase hyphenated strings, or logs a graceful exit if cancelled or left empty." DisplayName="Marca_Modelo_Input" sap:VirtualizedContainerService.HintSize="1144,1910" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Prompts the user via Input Dialogs for the car brand (Marca) and model (Modelo), normalizes them into lowercase hyphenated strings, or logs a graceful exit if cancelled or left empty." DisplayName="Marca_Modelo_Input" sap:VirtualizedContainerService.HintSize="861.2,1665.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Perguntar Marca e Modelo" sap:VirtualizedContainerService.HintSize="720,1887" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Perguntar Marca e Modelo" sap:VirtualizedContainerService.HintSize="649.6,1597.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Name="s_Marca" />
         <Variable x:TypeArguments="x:String" Name="s_Modelo" />
@@ -107,45 +107,26 @@
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:LogMessage DisplayName="Log Start Marca/Modelo Input" sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Input of Marca/Modelo.&quot;]" />
-      <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Prompt User for Marca" sap:VirtualizedContainerService.HintSize="686,275" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="ex.: Audi" Title="Escreva uma Marca de um carro" TopMost="False">
+      <ui:LogMessage DisplayName="Log Start Marca/Modelo Input" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Start Input of Marca/Modelo.&quot;]" />
+      <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Prompt User for Marca" sap:VirtualizedContainerService.HintSize="616,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="ex.: Audi" Title="Escreva uma Marca de um carro" TopMost="False">
         <ui:InputDialog.Result>
           <OutArgument x:TypeArguments="x:String">[s_Marca]</OutArgument>
         </ui:InputDialog.Result>
       </ui:InputDialog>
-      <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Prompt User for Modelo" sap:VirtualizedContainerService.HintSize="686,275" sap2010:WorkflowViewState.IdRef="InputDialog_2" IsPassword="False" Label="ex.: A3" Title="Escreva um Modelo de um carro" TopMost="False">
+      <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Prompt User for Modelo" sap:VirtualizedContainerService.HintSize="616,273.6" sap2010:WorkflowViewState.IdRef="InputDialog_2" IsPassword="False" Label="ex.: A3" Title="Escreva um Modelo de um carro" TopMost="False">
         <ui:InputDialog.Result>
           <OutArgument x:TypeArguments="x:String">[s_Modelo]</OutArgument>
         </ui:InputDialog.Result>
       </ui:InputDialog>
-      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,337" sap2010:WorkflowViewState.IdRef="CommentOut_1">
-        <ui:CommentOut.Body>
-          <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="650,226" sap2010:WorkflowViewState.IdRef="Sequence_9">
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <Assign sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="Assign_2">
-              <Assign.To>
-                <OutArgument x:TypeArguments="s:String[]">[MarcaModelo]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="s:String[]">[Input.Trim().Split({" "c}, 2, StringSplitOptions.RemoveEmptyEntries)]</InArgument>
-              </Assign.Value>
-            </Assign>
-          </Sequence>
-        </ui:CommentOut.Body>
-      </ui:CommentOut>
-      <If Condition="[String.IsNullOrWhiteSpace(s_Marca) OrElse String.IsNullOrWhiteSpace(s_Modelo)]" DisplayName="If Marca or Modelo Is Empty" sap:VirtualizedContainerService.HintSize="686,576" sap2010:WorkflowViewState.IdRef="If_1">
+      <If Condition="[String.IsNullOrWhiteSpace(s_Marca) OrElse String.IsNullOrWhiteSpace(s_Modelo)]" DisplayName="If Marca or Modelo Is Empty" sap:VirtualizedContainerService.HintSize="616,627.2" sap2010:WorkflowViewState.IdRef="If_1">
         <If.Then>
-          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512,174" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512,225.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Log Input Cancelled" Level="Warn" Message="[in_Config(&quot;Msg_InputCancelled&quot;).ToString]" />
+            <ui:LogMessage DisplayName="Log Input Cancelled" sap:VirtualizedContainerService.HintSize="478.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[in_Config(&quot;Msg_InputCancelled&quot;).ToString]" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -180,7 +161,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <ui:LogMessage DisplayName="Log End Marca/Modelo Input" sap:VirtualizedContainerService.HintSize="686,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Input of Marca/Modelo: &quot; + If(out_Marca, &quot;&quot;) + &quot; &quot; + If(out_Modelo, &quot;&quot;)]" />
+      <ui:LogMessage DisplayName="Log End Marca/Modelo Input" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Input of Marca/Modelo: &quot; + If(out_Marca, &quot;&quot;) + &quot; &quot; + If(out_Modelo, &quot;&quot;)]" />
     </Sequence>
   </Sequence>
 </Activity>

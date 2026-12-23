@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge Standvirtual - Comprar e vender carros u(1)",
+  "Type": "Screen",
+  "Id": "oXcwjR1y3EOzoNez88Zr3Q",
+  "Reference": "bqcKzkz_ike0f4SBCP4r-Q/oXcwjR1y3EOzoNez88Zr3Q",
+  "ParentRef": "bqcKzkz_ike0f4SBCP4r-Q/FeQCFQIE0EixymeNi1uE8Q",
+  "Created": "2026-12-23T17:37:27.1996427Z",
+  "Updated": "2026-12-23T17:37:27.1996427Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
