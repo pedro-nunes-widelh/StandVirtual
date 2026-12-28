@@ -34,6 +34,12 @@
       <x:String>UiPath.Core.Activities</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -52,12 +58,47 @@
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Orchestrates navigating to the filtered Standvirtual page, extracting all paginated car listings, and exporting the results to Excel. Separates BusinessRuleException (out_BusinessException = True) from SystemException (out_SystemError)." DisplayName="processRequests" sap:VirtualizedContainerService.HintSize="1144,3551" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Orchestrates navigating to the filtered Standvirtual page, extracting all paginated car listings, and exporting the results to Excel. Separates BusinessRuleException (out_BusinessException = True) from SystemException (out_SystemError)." DisplayName="processRequests" sap:VirtualizedContainerService.HintSize="1182,1331" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="s_WFName" />
-      <Variable x:TypeArguments="sd:DataTable" Name="dt_Results" />
+      <Variable x:TypeArguments="x:String" Name="dbConnectionString" />
+      <Variable x:TypeArguments="x:String" Name="CredBD" />
+      <Variable x:TypeArguments="x:String" Name="recordType" />
+      <Variable x:TypeArguments="x:String" Name="sLastUser" />
+      <Variable x:TypeArguments="x:String" Name="sStatusAwaitsExecution" />
+      <Variable x:TypeArguments="x:String" Name="sStatusCompleted" />
+      <Variable x:TypeArguments="x:String" Name="sqlQuery" />
+      <Variable x:TypeArguments="x:String" Name="sRequestID" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dbResultOut" />
+      <Variable x:TypeArguments="x:Int32" Name="dbRowsAffectedOut" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -65,18 +106,19 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Process Standvirtual Request" sap:VirtualizedContainerService.HintSize="686,3483" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Process Standvirtual Request" sap:VirtualizedContainerService.HintSize="686,1263" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
-        <Sequence DisplayName="Navigate, Extract, and Save Results" sap:VirtualizedContainerService.HintSize="684,2875" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Navigate, Extract, and Save Results" sap:VirtualizedContainerService.HintSize="684,985" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Sequence DisplayName="Workflow Initialization" sap:VirtualizedContainerService.HintSize="650,433" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence DisplayName="Workflow Initialization" sap:VirtualizedContainerService.HintSize="650,57" sap2010:WorkflowViewState.IdRef="Sequence_5">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <Assign DisplayName="Assign Workflow Name" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_6">
@@ -89,6 +131,95 @@
             </Assign>
             <ui:LogMessage DisplayName="Log Start processRequests" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; + If(in_ExecID, &quot;&quot;) + &quot;] Started workflow &quot; + s_WFName + &quot; for: &quot; + in_Marca + &quot; &quot; + in_Modelo]" />
           </Sequence>
+          <Sequence DisplayName="Get Variables from Config" sap2010:WorkflowViewState.IdRef="Sequence_GetConfig_1">
+            <Assign DisplayName="Assign dbConnectionString" sap2010:WorkflowViewState.IdRef="Assign_Cfg_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[dbConnectionString]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("dbConnectionString").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign CredBD" sap2010:WorkflowViewState.IdRef="Assign_Cfg_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[CredBD]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("CredBD").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign recordType" sap2010:WorkflowViewState.IdRef="Assign_Cfg_3">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[recordType]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("recordType").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign sLastUser" sap2010:WorkflowViewState.IdRef="Assign_Cfg_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[sLastUser]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("sLastUser").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign sStatusAwaitsExecution" sap2010:WorkflowViewState.IdRef="Assign_Cfg_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[sStatusAwaitsExecution]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("sStatusAwaitsExecution").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign sStatusCompleted" sap2010:WorkflowViewState.IdRef="Assign_Cfg_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[sStatusCompleted]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("sStatusCompleted").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+          <Sequence DisplayName="Save Request" sap2010:WorkflowViewState.IdRef="Sequence_SaveRequest_1">
+            <Assign DisplayName="Assign sqlQuery insertRequest" sap2010:WorkflowViewState.IdRef="Assign_SqlReq_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[sqlQuery]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["EXEC sp_StandVirtual_insertRequest '" + in_ExecID + "','" + in_Marca.Replace("'", "''") + "','" + in_Modelo.Replace("'", "''") + "','','" + sStatusAwaitsExecution + "','','" + sLastUser + "'"]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke dbRecords insertRequest" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DBReq_1" UnSafe="False" WorkflowFileName="Framework\dbRecords.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="operationType">sp_select</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="recordType">[recordType]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="sqlQuery">[sqlQuery]</InArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="dbRowsAffectedOut">[dbRowsAffectedOut]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable" x:Key="dbResultOut">[dbResultOut]</OutArgument>
+                <InOutArgument x:TypeArguments="s:Exception" x:Key="systemError">[out_SystemError]</InOutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="tblName" />
+                <InArgument x:TypeArguments="sd:DataTable" x:Key="dtToInsert" />
+                <InArgument x:TypeArguments="x:String" x:Key="dbConnectionString">[dbConnectionString]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="CredBD">[CredBD]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after insertRequest" sap2010:WorkflowViewState.IdRef="If_DBReq_1">
+              <If.Then>
+                <Sequence DisplayName="Throw System Error" sap2010:WorkflowViewState.IdRef="Sequence_Throw_DBReq_1">
+                  <Throw Exception="[out_SystemError]" sap2010:WorkflowViewState.IdRef="Throw_DBReq_1" />
+                </Sequence>
+              </If.Then>
+            </If>
+            <Assign DisplayName="Assign sRequestID" sap2010:WorkflowViewState.IdRef="Assign_ReqID_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[sRequestID]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[dbResultOut(0)(0).ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Website_NavigateTo Workflow" sap:VirtualizedContainerService.HintSize="650,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Business Logic\Website_NavigateTo.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_Marca">[in_Marca]</InArgument>
@@ -99,7 +230,13 @@
               <OutArgument x:TypeArguments="s:Exception" x:Key="out_SystemError">[out_SystemError]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after NavigateTo" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_Err_1">
+          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after NavigateTo" sap:VirtualizedContainerService.HintSize="650,57" sap2010:WorkflowViewState.IdRef="If_Err_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
             <If.Then>
               <Sequence DisplayName="Throw System Error" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_1">
                 <sap:WorkflowViewStateService.ViewState>
@@ -111,21 +248,9 @@
               </Sequence>
             </If.Then>
           </If>
-          <If Condition="[out_BusinessException]" DisplayName="If out_BusinessException after NavigateTo" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_BRE_1">
-            <If.Then>
-              <Sequence DisplayName="Throw Business Rule Exception" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_BRE_1">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <Throw Exception="[New BusinessRuleException(If(out_AlertCode, &quot;BRE_NO_RESULTS&quot;))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_BRE_1" />
-              </Sequence>
-            </If.Then>
-          </If>
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Website_Extract_DataTable Workflow" sap:VirtualizedContainerService.HintSize="650,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Business Logic\Website_Extract_DataTable.xaml">
             <ui:InvokeWorkflowFile.Arguments>
-              <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Results">[dt_Results]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_RequestID">[sRequestID]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Modelo">[in_Modelo]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Marca">[in_Marca]</InArgument>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
@@ -134,7 +259,13 @@
               <OutArgument x:TypeArguments="s:Exception" x:Key="out_SystemError">[out_SystemError]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after Extract" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_Err_2">
+          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after Extract" sap:VirtualizedContainerService.HintSize="650,57" sap2010:WorkflowViewState.IdRef="If_Err_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
             <If.Then>
               <Sequence DisplayName="Throw System Error" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_2">
                 <sap:WorkflowViewStateService.ViewState>
@@ -146,30 +277,24 @@
               </Sequence>
             </If.Then>
           </If>
-          <If Condition="[out_BusinessException]" DisplayName="If out_BusinessException after Extract" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_BRE_2">
-            <If.Then>
-              <Sequence DisplayName="Throw Business Rule Exception" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_BRE_2">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <Throw Exception="[New BusinessRuleException(If(out_AlertCode, &quot;BRE_NO_RESULTS&quot;))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_BRE_2" />
-              </Sequence>
-            </If.Then>
-          </If>
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Write_Excel_DataTable Workflow" sap:VirtualizedContainerService.HintSize="650,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Business Logic\Write_Excel_DataTable.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="x:String" x:Key="out_FilePath">[out_FilePath]</OutArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Modelo">[in_Modelo]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Marca">[in_Marca]</InArgument>
-              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Results">[dt_Results]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_RequestID">[sRequestID]</InArgument>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
               <OutArgument x:TypeArguments="x:String" x:Key="out_AlertCode">[out_AlertCode]</OutArgument>
               <OutArgument x:TypeArguments="s:Exception" x:Key="out_SystemError">[out_SystemError]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after WriteExcel" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_Err_3">
+          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after WriteExcel" sap:VirtualizedContainerService.HintSize="650,57" sap2010:WorkflowViewState.IdRef="If_Err_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
             <If.Then>
               <Sequence DisplayName="Throw System Error" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_3">
                 <sap:WorkflowViewStateService.ViewState>
@@ -190,10 +315,11 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="businessException" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Handle Business Rule Exception" sap:VirtualizedContainerService.HintSize="684,430" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence DisplayName="Handle Business Rule Exception" sap:VirtualizedContainerService.HintSize="684,25" sap2010:WorkflowViewState.IdRef="Sequence_3">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <Assign DisplayName="Set Business Exception Flag" sap:VirtualizedContainerService.HintSize="650,175" sap2010:WorkflowViewState.IdRef="Assign_2">
@@ -212,7 +338,7 @@
                   <InArgument x:TypeArguments="x:String">BRE_NO_RESULTS</InArgument>
                 </Assign.Value>
               </Assign>
-              <ui:LogMessage DisplayName="Log Business Rule Exception" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;BusinessRuleException in &quot; + If(s_WFName, &quot;processRequests&quot;) + &quot;: &quot; + businessException.Message]" />
+              <ui:LogMessage DisplayName="Log Business Rule Exception" sap:VirtualizedContainerService.HintSize="650,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;BusinessRuleException in &quot; + If(s_WFName, &quot;processRequests&quot;) + &quot;: &quot; + businessException.Message]" />
             </Sequence>
           </ActivityAction>
         </Catch>
@@ -221,9 +347,15 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Tech Catch" sap2010:WorkflowViewState.IdRef="Sequence_4">
-              <ui:LogMessage DisplayName="Log Starts Tech Catch" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Starts Tech Catch &quot; + If(s_WFName, &quot;processRequests&quot;) + &quot;: &quot; + exception.Message]" />
-              <Assign DisplayName="Assign Process System Error" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Sequence DisplayName="Tech Catch" sap:VirtualizedContainerService.HintSize="684,25" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Starts Tech Catch" sap:VirtualizedContainerService.HintSize="650,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Starts Tech Catch &quot; + If(s_WFName, &quot;processRequests&quot;) + &quot;: &quot; + exception.Message]" />
+              <Assign DisplayName="Assign Process System Error" sap:VirtualizedContainerService.HintSize="650,175" sap2010:WorkflowViewState.IdRef="Assign_4">
                 <Assign.To>
                   <OutArgument x:TypeArguments="s:Exception">[out_SystemError]</OutArgument>
                 </Assign.To>

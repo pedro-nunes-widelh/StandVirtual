@@ -427,20 +427,12 @@
               <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="businessException" />
             </ActivityAction.Argument>
             <Sequence DisplayName="Handle Website_NavigateTo BRE" sap2010:WorkflowViewState.IdRef="Sequence_Catch_BRE">
-              <Assign DisplayName="Set Business Exception Flag" sap2010:WorkflowViewState.IdRef="Assign_BRE_1">
+              <Assign DisplayName="Assign Business Exception to System Error" sap2010:WorkflowViewState.IdRef="Assign_BRE_1">
                 <Assign.To>
-                  <OutArgument x:TypeArguments="x:Boolean">[out_BusinessException]</OutArgument>
+                  <OutArgument x:TypeArguments="s:Exception">[out_SystemError]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:Boolean">True</InArgument>
-                </Assign.Value>
-              </Assign>
-              <Assign DisplayName="Assign BRE Alert Code" sap2010:WorkflowViewState.IdRef="Assign_BRE_Alert_1">
-                <Assign.To>
-                  <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
-                </Assign.To>
-                <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">BRE_NO_RESULTS</InArgument>
+                  <InArgument x:TypeArguments="s:Exception">[businessException]</InArgument>
                 </Assign.Value>
               </Assign>
               <ui:LogMessage DisplayName="Log BRE Website_NavigateTo" sap2010:WorkflowViewState.IdRef="LogMessage_BRE_1" Level="Warn" Message="[&quot;BusinessRuleException in Website_NavigateTo: &quot; + businessException.Message]" />

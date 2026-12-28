@@ -1,6 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="Website_Extract_DataTable" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="out_dt_Results" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="in_RequestID" Type="InArgument(x:String)" />
     <x:Property Name="in_Modelo" Type="InArgument(x:String)" />
     <x:Property Name="in_Marca" Type="InArgument(x:String)" />
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
@@ -151,13 +151,15 @@
             <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="548,1710" sap2010:WorkflowViewState.IdRef="Sequence_2">
               <Sequence.Variables>
                 <Variable x:TypeArguments="sd:DataTable" Name="dt_RawDataTable" />
+                <Variable x:TypeArguments="x:String" Name="sqlQuery" />
+                <Variable x:TypeArguments="sd:DataTable" Name="dbResultOut" />
+                <Variable x:TypeArguments="x:Int32" Name="dbRowsAffectedOut" />
               </Sequence.Variables>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:BuildDataTable DataTable="[out_dt_Results]" DisplayName="Build Results Data Table Schema" sap:VirtualizedContainerService.HintSize="514,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Marca&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Modelo&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Descrição&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;N_x00BA__x0020_de_x0020_km&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Combustível&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Ano&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Preço&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
               <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Carros'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='article' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dt_RawDataTable]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="514,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="20cd7ead-ce4a-4549-83b1-ce4213296cb4" Version="V5">
                 <uix:NExtractDataGeneric.NextLink>
                   <uix:TargetAnchorable BrowserURL="standvirtual.com/carros/bmw" DesignTimeRectangle="1239, 612, 32, 32" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-label='Go to next Page' tag='BUTTON' type='button' /&gt;" Guid="5ce12635-8121-49d3-86c9-cd3a12b9fe17" ScopeSelectorArgument="&lt;html app='msedge.exe' title='*Standvirtual*' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
@@ -275,7 +277,35 @@
                           </scg:List>
                         </ui:MultipleAssign.AssignOperations>
                       </ui:MultipleAssign>
-                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_Marca, in_Modelo, s_Descricao, s_Km, s_Fuel, s_Year, s_Price}]" DataTable="[out_dt_Results]" DisplayName="Add Car Listing Row to Results" sap:VirtualizedContainerService.HintSize="478,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                      <Assign DisplayName="Assign sqlQuery insertListing" sap2010:WorkflowViewState.IdRef="Assign_SqlList_1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[sqlQuery]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">["EXEC sp_StandVirtual_insertListing '" + in_RequestID + "','" + in_Marca.Replace("'", "''") + "','" + in_Modelo.Replace("'", "''") + "','" + s_Descricao.Replace("'", "''") + "','" + s_Km.Replace("'", "''") + "','" + s_Fuel.Replace("'", "''") + "','" + s_Year.Replace("'", "''") + "','" + s_Price.Replace("'", "''") + "','" + in_Config("sStatusCompleted").ToString + "','','" + in_Config("sLastUser").ToString + "'"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke dbRecords insertListing" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DBList_1" UnSafe="False" WorkflowFileName="Framework\dbRecords.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="operationType">sp_select</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="recordType">[in_Config("recordType").ToString]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="sqlQuery">[sqlQuery]</InArgument>
+                          <OutArgument x:TypeArguments="x:Int32" x:Key="dbRowsAffectedOut">[dbRowsAffectedOut]</OutArgument>
+                          <OutArgument x:TypeArguments="sd:DataTable" x:Key="dbResultOut">[dbResultOut]</OutArgument>
+                          <InOutArgument x:TypeArguments="s:Exception" x:Key="systemError">[out_SystemError]</InOutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="tblName" />
+                          <InArgument x:TypeArguments="sd:DataTable" x:Key="dtToInsert" />
+                          <InArgument x:TypeArguments="x:String" x:Key="dbConnectionString">[in_Config("dbConnectionString").ToString]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="CredBD">[in_Config("CredBD").ToString]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after insertListing" sap2010:WorkflowViewState.IdRef="If_DBList_1">
+                        <If.Then>
+                          <Sequence DisplayName="Throw System Error" sap2010:WorkflowViewState.IdRef="Sequence_Throw_DBList_1">
+                            <Throw Exception="[out_SystemError]" sap2010:WorkflowViewState.IdRef="Throw_DBList_1" />
+                          </Sequence>
+                        </If.Then>
+                      </If>
                     </Sequence>
                   </ActivityAction>
                 </ui:ForEachRow.Body>
@@ -298,7 +328,7 @@
           </uix:TargetApp>
         </uix:NApplicationCard.TargetApp>
       </uix:NApplicationCard>
-      <ui:LogMessage DisplayName="Log End Extracting Car Listings" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Extraction DataTable from Website. Extracted &quot; + If(out_dt_Results IsNot Nothing, out_dt_Results.Rows.Count, 0).ToString + &quot; row(s).&quot;]" />
+      <ui:LogMessage DisplayName="Log End Extracting Car Listings" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Extraction and DB Insert from Website for &quot; + in_Marca + &quot; &quot; + in_Modelo]" />
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
@@ -308,20 +338,12 @@
               <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="businessException" />
             </ActivityAction.Argument>
             <Sequence DisplayName="Handle Website_Extract_DataTable BRE" sap2010:WorkflowViewState.IdRef="Sequence_Catch_BRE">
-              <Assign DisplayName="Set Business Exception Flag" sap2010:WorkflowViewState.IdRef="Assign_BRE_1">
+              <Assign DisplayName="Assign Business Exception to System Error" sap2010:WorkflowViewState.IdRef="Assign_BRE_1">
                 <Assign.To>
-                  <OutArgument x:TypeArguments="x:Boolean">[out_BusinessException]</OutArgument>
+                  <OutArgument x:TypeArguments="s:Exception">[out_SystemError]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:Boolean">True</InArgument>
-                </Assign.Value>
-              </Assign>
-              <Assign DisplayName="Assign BRE Alert Code" sap2010:WorkflowViewState.IdRef="Assign_BRE_Alert_1">
-                <Assign.To>
-                  <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
-                </Assign.To>
-                <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">BRE_NO_RESULTS</InArgument>
+                  <InArgument x:TypeArguments="s:Exception">[businessException]</InArgument>
                 </Assign.Value>
               </Assign>
               <ui:LogMessage DisplayName="Log BRE Website_Extract_DataTable" sap2010:WorkflowViewState.IdRef="LogMessage_BRE_1" Level="Warn" Message="[&quot;BusinessRuleException in Website_Extract_DataTable: &quot; + businessException.Message]" />

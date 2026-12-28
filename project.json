@@ -4,6 +4,7 @@
   "description": "Desafio Stand Virtual",
   "main": "Main.xaml",
   "dependencies": {
+    "UiPath.Database.Activities": "[3.1.0]",
     "UiPath.Excel.Activities": "[3.8.1]",
     "UiPath.Mail.Activities": "[1.24.19]",
     "UiPath.System.Activities": "[26.12.0]",

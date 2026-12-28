@@ -3,7 +3,7 @@
     <x:Property Name="out_FilePath" Type="OutArgument(x:String)" />
     <x:Property Name="in_Modelo" Type="InArgument(x:String)" />
     <x:Property Name="in_Marca" Type="InArgument(x:String)" />
-    <x:Property Name="in_dt_Results" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_RequestID" Type="InArgument(x:String)" />
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
     <x:Property Name="out_AlertCode" Type="OutArgument(x:String)" />
     <x:Property Name="out_SystemError" Type="OutArgument(s:Exception)" />
@@ -117,6 +117,11 @@
     <TryCatch DisplayName="Try Catch Write_Excel_DataTable" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
         <Sequence DisplayName="Write The DataTable to Excel" sap:VirtualizedContainerService.HintSize="650,878" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="sqlQuery" />
+            <Variable x:TypeArguments="sd:DataTable" Name="dbResultOut" />
+            <Variable x:TypeArguments="x:Int32" Name="dbRowsAffectedOut" />
+          </Sequence.Variables>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -131,9 +136,40 @@
           <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("ExcelOutputFolder").ToString, in_Marca + "_" + in_Modelo + "_" + DateTime.Now.ToString(in_Config("ExcelFileDateFormat").ToString) + ".xlsx")]</InArgument>
         </Assign.Value>
       </Assign>
+      <Sequence DisplayName="Get Listings from DB" sap2010:WorkflowViewState.IdRef="Sequence_GetListings_1">
+        <Assign DisplayName="Assign sqlQuery getListings" sap2010:WorkflowViewState.IdRef="Assign_SqlGet_1">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[sqlQuery]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">["EXEC sp_StandVirtual_getListings '" + in_RequestID + "'"]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke dbRecords getListings" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DBGet_1" UnSafe="False" WorkflowFileName="Framework\dbRecords.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="x:String" x:Key="operationType">sp_select</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="recordType">[in_Config("recordType").ToString]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="sqlQuery">[sqlQuery]</InArgument>
+            <OutArgument x:TypeArguments="x:Int32" x:Key="dbRowsAffectedOut">[dbRowsAffectedOut]</OutArgument>
+            <OutArgument x:TypeArguments="sd:DataTable" x:Key="dbResultOut">[dbResultOut]</OutArgument>
+            <InOutArgument x:TypeArguments="s:Exception" x:Key="systemError">[out_SystemError]</InOutArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="tblName" />
+            <InArgument x:TypeArguments="sd:DataTable" x:Key="dtToInsert" />
+            <InArgument x:TypeArguments="x:String" x:Key="dbConnectionString">[in_Config("dbConnectionString").ToString]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="CredBD">[in_Config("CredBD").ToString]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+        <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after getListings" sap2010:WorkflowViewState.IdRef="If_DBGet_1">
+          <If.Then>
+            <Sequence DisplayName="Throw System Error" sap2010:WorkflowViewState.IdRef="Sequence_Throw_DBGet_1">
+              <Throw Exception="[out_SystemError]" sap2010:WorkflowViewState.IdRef="Throw_DBGet_1" />
+            </Sequence>
+          </If.Then>
+        </If>
+      </Sequence>
       <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure Output Folder Exists" Path="[System.IO.Path.GetDirectoryName(out_FilePath)]" />
-      <ui:WriteRange AddHeaders="True" DataTable="[in_dt_Results]" DisplayName="Write Results Table to Excel" sap:VirtualizedContainerService.HintSize="616,279" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[in_Config(&quot;ExcelSheetName&quot;).ToString]" StartingCell="A1" WorkbookPath="[out_FilePath]" />
-      <ui:LogMessage DisplayName="Log End Creating Excel File" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Creating Excel File: &quot; + out_FilePath + &quot; (&quot; + If(in_dt_Results IsNot Nothing, in_dt_Results.Rows.Count, 0).ToString + &quot; row(s))&quot;]" />
+      <ui:WriteRange AddHeaders="True" DataTable="[dbResultOut]" DisplayName="Write Results Table to Excel" sap:VirtualizedContainerService.HintSize="616,279" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[in_Config(&quot;ExcelSheetName&quot;).ToString]" StartingCell="A1" WorkbookPath="[out_FilePath]" />
+      <ui:LogMessage DisplayName="Log End Creating Excel File" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Creating Excel File: &quot; + out_FilePath + &quot; (&quot; + If(dbResultOut IsNot Nothing, dbResultOut.Rows.Count, 0).ToString + &quot; row(s))&quot;]" />
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
