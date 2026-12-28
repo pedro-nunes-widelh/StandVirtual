@@ -7,6 +7,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -35,6 +36,8 @@
       <x:String>UiPath.Excel</x:String>
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -58,6 +61,7 @@
       <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence sap2010:Annotation.AnnotationText="Reads the target environment (DEV/PROD) from cell B2 of the Settings sheet in Framework\Config\Config.xlsx and loads all key-value pairs from the requested sheets into out_Config." DisplayName="InitAllSettings" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -70,8 +74,8 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Start Loading Config" Level="Trace" Message="[&quot;Initializing settings from: &quot; + in_ConfigFile]" />
-    <Assign DisplayName="Initialize Output Config Dictionary">
+    <ui:LogMessage DisplayName="Log Start Loading Config" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[&quot;Initializing settings from: &quot; + in_ConfigFile]" />
+    <Assign DisplayName="Initialize Output Config Dictionary" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[out_Config]</OutArgument>
       </Assign.To>
@@ -79,34 +83,34 @@
         <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[New Dictionary(Of String, Object)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ReadCell Cell="B2" DisplayName="Read Target Environment Cell" SheetName="Settings" WorkbookPath="[in_ConfigFile]">
+    <ui:ReadCell Cell="B2" DisplayName="Read Target Environment Cell" sap2010:WorkflowViewState.IdRef="ReadCell_1" SheetName="Settings" WorkbookPath="[in_ConfigFile]">
       <ui:ReadCell.Result>
         <OutArgument x:TypeArguments="x:String">[s_Environment]</OutArgument>
       </ui:ReadCell.Result>
     </ui:ReadCell>
-    <ui:LogMessage DisplayName="Log Target Environment" Level="Info" Message="[&quot;Config environment: &quot; + If(s_Environment, &quot;DEV&quot;).Trim().ToUpper()]" />
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Iterate Over Config Sheets" Values="[in_ConfigSheets]">
+    <ui:LogMessage DisplayName="Log Target Environment" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Config environment: &quot; + If(s_Environment, &quot;DEV&quot;).Trim().ToUpper()]" />
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Iterate Over Config Sheets" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_ConfigSheets]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:String" Name="sheet" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Read Entries From Config Sheet">
+          <Sequence DisplayName="Read Entries From Config Sheet" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataTable" Name="dt_ConfigTable" />
             </Sequence.Variables>
-            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dt_ConfigTable]" DisplayName="Read Config Sheet Range" SheetName="[sheet]" WorkbookPath="[in_ConfigFile]" />
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_ConfigTable]" DisplayName="Load Key-Value Rows Into Dictionary">
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dt_ConfigTable]" DisplayName="Read Config Sheet Range" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[sheet]" WorkbookPath="[in_ConfigFile]" />
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_ConfigTable]" DisplayName="Load Key-Value Rows Into Dictionary" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
                   </ActivityAction.Argument>
-                  <If Condition="[Not String.IsNullOrEmpty(row(&quot;Name&quot;).ToString.Trim)]" DisplayName="If Config Row Has Name">
+                  <If Condition="[Not String.IsNullOrEmpty(row(&quot;Name&quot;).ToString.Trim)]" DisplayName="If Config Row Has Name" sap2010:WorkflowViewState.IdRef="If_2">
                     <If.Then>
-                      <If Condition="[If(s_Environment, &quot;&quot;).Trim().ToUpper() = &quot;PROD&quot;]" DisplayName="If Running in PROD Environment">
+                      <If Condition="[If(s_Environment, &quot;&quot;).Trim().ToUpper() = &quot;PROD&quot;]" DisplayName="If Running in PROD Environment" sap2010:WorkflowViewState.IdRef="If_1">
                         <If.Then>
-                          <Assign DisplayName="Assign PROD Config Value">
+                          <Assign DisplayName="Assign PROD Config Value" sap2010:WorkflowViewState.IdRef="Assign_2">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:Object">[out_Config(row("Name").ToString.Trim)]</OutArgument>
                             </Assign.To>
@@ -116,7 +120,7 @@
                           </Assign>
                         </If.Then>
                         <If.Else>
-                          <Assign DisplayName="Assign DEV Config Value">
+                          <Assign DisplayName="Assign DEV Config Value" sap2010:WorkflowViewState.IdRef="Assign_3">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:Object">[out_Config(row("Name").ToString.Trim)]</OutArgument>
                             </Assign.To>
@@ -135,6 +139,6 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <ui:LogMessage DisplayName="Log End Loading Config" Level="Trace" Message="[&quot;Loaded &quot; + out_Config.Count.ToString + &quot; config entries.&quot;]" />
+    <ui:LogMessage DisplayName="Log End Loading Config" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Trace" Message="[&quot;Loaded &quot; + out_Config.Count.ToString + &quot; config entries.&quot;]" />
   </Sequence>
 </Activity>

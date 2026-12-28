@@ -54,7 +54,7 @@
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Orchestrates navigating to the filtered Standvirtual page, extracting all paginated car listings, and exporting the results to Excel. Separates BusinessRuleException (out_BusinessException = True) from SystemException (out_SystemError)." DisplayName="processRequests" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Orchestrates navigating to the filtered Standvirtual page, extracting all paginated car listings, and exporting the results to Excel. Separates BusinessRuleException (out_BusinessException = True) from SystemException (out_SystemError)." DisplayName="processRequests" sap:VirtualizedContainerService.HintSize="1144,3551" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="s_WFName" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Results" />
@@ -65,19 +65,21 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Reset Business Exception Flag" sap2010:WorkflowViewState.IdRef="Assign_1">
-      <Assign.To>
-        <OutArgument x:TypeArguments="x:Boolean">[out_BusinessException]</OutArgument>
-      </Assign.To>
-      <Assign.Value>
-        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
-      </Assign.Value>
-    </Assign>
-    <TryCatch DisplayName="Try Process Standvirtual Request" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Process Standvirtual Request" sap:VirtualizedContainerService.HintSize="686,3483" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
-        <Sequence DisplayName="Navigate, Extract, and Save Results" sap2010:WorkflowViewState.IdRef="Sequence_2">
-          <Sequence DisplayName="Workflow Initialization">
-            <Assign DisplayName="Assign Workflow Name">
+        <Sequence DisplayName="Navigate, Extract, and Save Results" sap:VirtualizedContainerService.HintSize="684,2875" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Workflow Initialization" sap:VirtualizedContainerService.HintSize="650,433" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign DisplayName="Assign Workflow Name" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_6">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[s_WFName]</OutArgument>
               </Assign.To>
@@ -85,33 +87,101 @@
                 <InArgument x:TypeArguments="x:String">processRequests</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:LogMessage DisplayName="Log Start processRequests" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; + If(in_ExecID, &quot;&quot;) + &quot;] Started workflow &quot; + s_WFName + &quot; for: &quot; + in_Marca + &quot; &quot; + in_Modelo]" />
+            <ui:LogMessage DisplayName="Log Start processRequests" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; + If(in_ExecID, &quot;&quot;) + &quot;] Started workflow &quot; + s_WFName + &quot; for: &quot; + in_Marca + &quot; &quot; + in_Modelo]" />
           </Sequence>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Website_NavigateTo Workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Website\Website_NavigateTo.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Website_NavigateTo Workflow" sap:VirtualizedContainerService.HintSize="650,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Business Logic\Website_NavigateTo.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_Marca">[in_Marca]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Modelo">[in_Modelo]</InArgument>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_BusinessException">[out_BusinessException]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_AlertCode">[out_AlertCode]</OutArgument>
+              <OutArgument x:TypeArguments="s:Exception" x:Key="out_SystemError">[out_SystemError]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Website_Extract_DataTable Workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Website\Website_Extract_DataTable.xaml">
+          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after NavigateTo" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_Err_1">
+            <If.Then>
+              <Sequence DisplayName="Throw System Error" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[out_SystemError]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If Condition="[out_BusinessException]" DisplayName="If out_BusinessException after NavigateTo" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_BRE_1">
+            <If.Then>
+              <Sequence DisplayName="Throw Business Rule Exception" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_BRE_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New BusinessRuleException(If(out_AlertCode, &quot;BRE_NO_RESULTS&quot;))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_BRE_1" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Website_Extract_DataTable Workflow" sap:VirtualizedContainerService.HintSize="650,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Business Logic\Website_Extract_DataTable.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Results">[dt_Results]</OutArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Modelo">[in_Modelo]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Marca">[in_Marca]</InArgument>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_BusinessException">[out_BusinessException]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_AlertCode">[out_AlertCode]</OutArgument>
+              <OutArgument x:TypeArguments="s:Exception" x:Key="out_SystemError">[out_SystemError]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Write_Excel_DataTable Workflow" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Common\Write_Excel_DataTable.xaml">
+          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after Extract" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_Err_2">
+            <If.Then>
+              <Sequence DisplayName="Throw System Error" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[out_SystemError]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If Condition="[out_BusinessException]" DisplayName="If out_BusinessException after Extract" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_BRE_2">
+            <If.Then>
+              <Sequence DisplayName="Throw Business Rule Exception" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_BRE_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New BusinessRuleException(If(out_AlertCode, &quot;BRE_NO_RESULTS&quot;))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_BRE_2" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Write_Excel_DataTable Workflow" sap:VirtualizedContainerService.HintSize="650,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Business Logic\Write_Excel_DataTable.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="x:String" x:Key="out_FilePath">[out_FilePath]</OutArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Modelo">[in_Modelo]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_Marca">[in_Marca]</InArgument>
               <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Results">[dt_Results]</InArgument>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_AlertCode">[out_AlertCode]</OutArgument>
+              <OutArgument x:TypeArguments="s:Exception" x:Key="out_SystemError">[out_SystemError]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <ui:LogMessage DisplayName="Log End processRequests" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[&quot; + If(in_ExecID, &quot;&quot;) + &quot;] Ended workflow &quot; + s_WFName + &quot;. File saved: &quot; + If(out_FilePath, &quot;&quot;)]" />
+          <If Condition="[out_SystemError IsNot Nothing]" DisplayName="If out_SystemError after WriteExcel" sap:VirtualizedContainerService.HintSize="650,337" sap2010:WorkflowViewState.IdRef="If_Err_3">
+            <If.Then>
+              <Sequence DisplayName="Throw System Error" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_Throw_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[out_SystemError]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log End processRequests" sap:VirtualizedContainerService.HintSize="650,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[&quot; + If(in_ExecID, &quot;&quot;) + &quot;] Ended workflow &quot; + s_WFName + &quot;. File saved: &quot; + If(out_FilePath, &quot;&quot;)]" />
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
@@ -120,8 +190,13 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="businessException" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Handle Business Rule Exception" sap2010:WorkflowViewState.IdRef="Sequence_3">
-              <Assign DisplayName="Set Business Exception Flag" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Sequence DisplayName="Handle Business Rule Exception" sap:VirtualizedContainerService.HintSize="684,430" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Set Business Exception Flag" sap:VirtualizedContainerService.HintSize="650,175" sap2010:WorkflowViewState.IdRef="Assign_2">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:Boolean">[out_BusinessException]</OutArgument>
                 </Assign.To>
@@ -129,7 +204,7 @@
                   <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                 </Assign.Value>
               </Assign>
-              <Assign DisplayName="Assign BRE Alert Code" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign DisplayName="Assign BRE Alert Code" sap:VirtualizedContainerService.HintSize="650,175" sap2010:WorkflowViewState.IdRef="Assign_3">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
                 </Assign.To>

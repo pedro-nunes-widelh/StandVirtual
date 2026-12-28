@@ -4,6 +4,9 @@
     <x:Property Name="in_Modelo" Type="InArgument(x:String)" />
     <x:Property Name="in_Marca" Type="InArgument(x:String)" />
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_BusinessException" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_AlertCode" Type="OutArgument(x:String)" />
+    <x:Property Name="out_SystemError" Type="OutArgument(s:Exception)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -130,7 +133,9 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Extract Data from the Website with filter inputs" sap:VirtualizedContainerService.HintSize="650,2338" sap2010:WorkflowViewState.IdRef="Sequence_3">
+    <TryCatch DisplayName="Try Catch Website_Extract_DataTable" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Extract Data from the Website with filter inputs" sap:VirtualizedContainerService.HintSize="650,2338" sap2010:WorkflowViewState.IdRef="Sequence_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -294,6 +299,62 @@
         </uix:NApplicationCard.TargetApp>
       </uix:NApplicationCard>
       <ui:LogMessage DisplayName="Log End Extracting Car Listings" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;End Extraction DataTable from Website. Extracted &quot; + If(out_dt_Results IsNot Nothing, out_dt_Results.Rows.Count, 0).ToString + &quot; row(s).&quot;]" />
-    </Sequence>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_BRE">
+          <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="businessException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Handle Website_Extract_DataTable BRE" sap2010:WorkflowViewState.IdRef="Sequence_Catch_BRE">
+              <Assign DisplayName="Set Business Exception Flag" sap2010:WorkflowViewState.IdRef="Assign_BRE_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[out_BusinessException]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign BRE Alert Code" sap2010:WorkflowViewState.IdRef="Assign_BRE_Alert_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">BRE_NO_RESULTS</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log BRE Website_Extract_DataTable" sap2010:WorkflowViewState.IdRef="LogMessage_BRE_1" Level="Warn" Message="[&quot;BusinessRuleException in Website_Extract_DataTable: &quot; + businessException.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Handle Website_Extract_DataTable System Error" sap2010:WorkflowViewState.IdRef="Sequence_Catch_1">
+              <Assign DisplayName="Assign System Error" sap2010:WorkflowViewState.IdRef="Assign_Err_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:Exception">[out_SystemError]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:Exception">[exception]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign Alert Code" sap2010:WorkflowViewState.IdRef="Assign_Alert_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">SYS_EXTRACT_ERR</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log Error Website_Extract_DataTable" sap2010:WorkflowViewState.IdRef="LogMessage_Err_1" Level="Error" Message="[&quot;Error in Website_Extract_DataTable: &quot; + exception.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
   </Sequence>
 </Activity>
