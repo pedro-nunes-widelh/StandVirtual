@@ -97,7 +97,8 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Handle GetRequest System Error" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence DisplayName="Tech Catch" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <ui:LogMessage DisplayName="Log Starts Tech Catch" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Starts Tech Catch &quot; + If(s_WFName, &quot;getRequest&quot;) + &quot;: &quot; + exception.Message]" />
               <Assign DisplayName="Assign GetRequest System Error" sap2010:WorkflowViewState.IdRef="Assign_1">
                 <Assign.To>
                   <OutArgument x:TypeArguments="s:Exception">[out_SystemError]</OutArgument>
@@ -106,15 +107,20 @@
                   <InArgument x:TypeArguments="s:Exception">[exception]</InArgument>
                 </Assign.Value>
               </Assign>
-              <Assign DisplayName="Assign GetRequest Alert Code" sap2010:WorkflowViewState.IdRef="Assign_2">
-                <Assign.To>
-                  <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
-                </Assign.To>
-                <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">SYS_GETREQ_ERR</InArgument>
-                </Assign.Value>
-              </Assign>
-              <ui:LogMessage DisplayName="Log GetRequest Error" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[&quot;Error in &quot; + If(s_WFName, &quot;getRequest&quot;) + &quot;: &quot; + exception.Message]" />
+              <If Condition="[String.IsNullOrEmpty(out_AlertCode)]" DisplayName="If No Alert Code" sap2010:WorkflowViewState.IdRef="If_Alert_1">
+                <If.Then>
+                  <Sequence DisplayName="Assign Default Alert Code" sap2010:WorkflowViewState.IdRef="Sequence_Alert_1">
+                    <Assign DisplayName="Assign GetRequest Alert Code" sap2010:WorkflowViewState.IdRef="Assign_2">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[out_AlertCode]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">1</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+              </If>
             </Sequence>
           </ActivityAction>
         </Catch>
